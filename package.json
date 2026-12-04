@@ -1,0 +1,41 @@
+{
+  "name": "oberon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Discord control room for the yudistira.dev home server",
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:proxy": "vitest run test/docker/proxy-allowlist.integration.test.ts",
+    "deploy-commands": "tsx src/discord/deploy-commands.ts",
+    "proxy:allowlist": "tsx src/scripts/proxy-allowlist.ts",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run build"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.0.0",
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7",
+    "pino": "^9.6.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.13.0",
+    "globals": "^15.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.25.0",
+    "vitest": "^3.0.0"
+  }
+}

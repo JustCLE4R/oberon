@@ -1,0 +1,45 @@
+# Deployment Guide
+
+## 1. One-Time Host Setup
+
+Create the persistent SQLite directory owned by the non-root `node` UID (`1000`):
+
+```bash
+sudo mkdir -p /mnt/data/oberon
+sudo chown 1000:1000 /mnt/data/oberon
+```
+
+Verify Docker networks exist:
+
+```bash
+docker network inspect atlas_net >/dev/null 2>&1 || docker network create atlas_net
+```
+
+## 2. Discord Application Setup
+
+1. Create an application in the Discord Developer Portal and copy `DISCORD_TOKEN` and `DISCORD_CLIENT_ID`.
+2. Invite the bot with scopes `bot applications.commands` and minimal permissions:
+   - View Channels
+   - Send Messages
+   - Embed Links
+   - Attach Files
+   - Use Application Commands
+3. Create `#ops` and `#ops-log` channels and an `Ops` role; populate `ALLOWED_GUILD_IDS`, `ALLOWED_CHANNEL_IDS`, `OPERATOR_ROLE_IDS`, `OWNER_USER_IDS`, and `AUDIT_CHANNEL_ID` in `.env`.
+
+## 3. Sync Allow-List & Register Slash Commands
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run proxy:allowlist -- --write
+pnpm run deploy-commands
+```
+
+## 4. Atlas Monitors
+
+Add the entries in `deploy/atlas-monitors.snippet.yaml` to Atlas's `monitors.yaml` and set `ATLAS_HB_HOST_DISK_TOKEN` and `ATLAS_HB_HOST_CONTAINERS_TOKEN` in `.env`.
+
+## 5. Start the Stack
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d --build
+```

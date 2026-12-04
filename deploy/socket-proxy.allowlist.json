@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "managedContainers": [
+    "atlas",
+    "bazarr",
+    "charon",
+    "flaresolverr",
+    "jellyfin",
+    "portfolio",
+    "prowlarr",
+    "radarr",
+    "sonarr",
+    "tools-backend",
+    "tools-gateway"
+  ],
+  "allowGET": "(/v1\\.\\d+)?/(_ping|version|containers/json(\\?.*)?|containers/[a-zA-Z0-9_.-]+/(json|logs|stats)(\\?.*)?|events(\\?.*)?|system/df(\\?.*)?)",
+  "allowPOST": "(/v1\\.\\d+)?/(containers/(atlas|bazarr|charon|flaresolverr|jellyfin|portfolio|prowlarr|radarr|sonarr|tools-backend|tools-gateway)/(restart|start|stop)(\\?.*)?|images/prune(\\?.*)?|build/prune(\\?.*)?)",
+  "composeCommandArgs": [
+    "-loglevel=info",
+    "-listenip=0.0.0.0",
+    "-allowfrom=oberon",
+    "-allowhealthcheck",
+    "-allowGET=(/v1\\.\\d+)?/(_ping|version|containers/json(\\?.*)?|containers/[a-zA-Z0-9_.-]+/(json|logs|stats)(\\?.*)?|events(\\?.*)?|system/df(\\?.*)?)",
+    "-allowPOST=(/v1\\.\\d+)?/(containers/(atlas|bazarr|charon|flaresolverr|jellyfin|portfolio|prowlarr|radarr|sonarr|tools-backend|tools-gateway)/(restart|start|stop)(\\?.*)?|images/prune(\\?.*)?|build/prune(\\?.*)?)"
+  ]
+}

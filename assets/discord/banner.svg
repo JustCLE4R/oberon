@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 480" width="1360" height="480" role="img" aria-label="Oberon banner: home server control room on Discord">
+  <!-- Discord profile banners are 17:6. Bottom-left (x<260, y>340) is kept empty: the avatar covers it. -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111a" />
+      <stop offset="55%" stop-color="#0c1e2e" />
+      <stop offset="100%" stop-color="#123049" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.30" />
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="planet" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#e0f7fa" />
+      <stop offset="45%" stop-color="#8fdcf0" />
+      <stop offset="100%" stop-color="#0e7490" />
+    </radialGradient>
+    <radialGradient id="moon" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="60%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </radialGradient>
+    <clipPath id="back"><rect x="-400" y="-400" width="800" height="400" /></clipPath>
+    <clipPath id="front"><rect x="-400" y="0" width="800" height="400" /></clipPath>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="0" y1="-38" x2="0" y2="38">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.57" />
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1360" height="480" fill="url(#bg)" />
+
+  <g fill="#bae6fd">
+    <circle cx="700" cy="70" r="2" opacity="0.7" />
+    <circle cx="760" cy="410" r="1.6" opacity="0.5" />
+    <circle cx="1310" cy="420" r="2" opacity="0.55" />
+    <circle cx="620" cy="300" r="1.4" opacity="0.4" />
+    <circle cx="1170" cy="40" r="1.6" opacity="0.6" />
+    <circle cx="420" cy="60" r="1.4" opacity="0.45" />
+    <circle cx="560" cy="440" r="1.4" opacity="0.4" />
+  </g>
+
+  <g transform="translate(1060 260) rotate(-18)">
+    <circle r="230" fill="url(#glow)" />
+    <ellipse rx="290" ry="78" fill="none" stroke="#7dd3fc" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="5 9" />
+    <ellipse rx="220" ry="58" fill="none" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="3 9" />
+    <ellipse rx="165" ry="38" fill="none" stroke="url(#ring)" stroke-width="4" clip-path="url(#back)" />
+    <circle r="86" fill="url(#planet)" />
+    <ellipse rx="165" ry="38" fill="none" stroke="url(#ring)" stroke-width="4" clip-path="url(#front)" />
+    <circle cx="-203" cy="22" r="6" fill="#94a3b8" />
+    <circle cx="120" cy="-49" r="5" fill="#94a3b8" opacity="0.8" />
+  </g>
+
+  <!-- Oberon on the outer orbit (t = 200deg), crowned -->
+  <g transform="translate(793 319)">
+    <circle r="56" fill="url(#glow)" />
+    <circle r="22" fill="url(#moon)" />
+    <circle cx="-7" cy="5" r="4.4" fill="#64748b" opacity="0.45" />
+    <circle cx="8" cy="-3" r="2.7" fill="#64748b" opacity="0.4" />
+    <g transform="translate(0 -25) scale(0.95)" stroke-linejoin="round">
+      <path d="M-20 0 L-23 -22 L-10 -10 L0 -29 L10 -10 L23 -22 L20 0 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5" />
+      <g fill="#7dd3fc"><circle cx="-23" cy="-22" r="3" /><circle cx="0" cy="-29" r="3" /><circle cx="23" cy="-22" r="3" /></g>
+    </g>
+  </g>
+
+  <text x="96" y="168" fill="#f0f9ff" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="96" font-weight="700" letter-spacing="-1">Oberon</text>
+  <text x="98" y="226" fill="#bae6fd" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="500">Your home server, from Discord</text>
+
+  <!-- Mini Discord-style reply from Oberon. "Well met by moonlight" flips Oberon's line from
+       A Midsummer Night's Dream ("Ill met by moonlight"). Kept above y=340 so the avatar never covers it. -->
+  <defs>
+    <clipPath id="card"><rect x="98" y="252" width="408" height="80" rx="10" /></clipPath>
+    <radialGradient id="mini-moon" cx="36%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="60%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </radialGradient>
+  </defs>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="98" y="252" width="408" height="80" rx="10" fill="#0f2940" fill-opacity="0.85" stroke="#38bdf8" stroke-opacity="0.25" />
+    <rect x="98" y="252" width="6" height="80" fill="#22c55e" clip-path="url(#card)" />
+    <!-- Bot avatar: crowned moon -->
+    <circle cx="142" cy="292" r="20" fill="#07111a" stroke="#38bdf8" stroke-opacity="0.35" />
+    <circle cx="142" cy="297" r="10" fill="url(#mini-moon)" />
+    <g transform="translate(142 288) scale(0.3)" stroke-linejoin="round">
+      <path d="M-20 0 L-23 -22 L-10 -10 L0 -29 L10 -10 L23 -22 L20 0 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3" />
+    </g>
+    <text x="176" y="285" font-size="21" font-weight="600" fill="#f0f9ff">Well met by moonlight.</text>
+    <circle cx="183" cy="306.5" r="5" fill="#22c55e" />
+    <text x="196" y="312" font-size="17" fill="#94a3b8">web is back up in 12s · no SSH needed</text>
+  </g>
+</svg>

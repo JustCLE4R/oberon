@@ -1,0 +1,24 @@
+# Add these monitor entries to Atlas's monitors.yaml (no Atlas code changes needed)
+- id: oberon
+  name: Oberon
+  group: Infrastructure
+  type: http
+  url: http://oberon:8080/health
+  jsonStatusField: status
+  intervalSeconds: 60
+
+- id: host-disk
+  name: Host Disk
+  group: Infrastructure
+  type: heartbeat
+  public: false
+  intervalSeconds: 60
+  # Set token in Oberon's ATLAS_HB_HOST_DISK_TOKEN env var
+
+- id: host-containers
+  name: Host Containers
+  group: Infrastructure
+  type: heartbeat
+  public: false
+  intervalSeconds: 60
+  # Set token in Oberon's ATLAS_HB_HOST_CONTAINERS_TOKEN env var

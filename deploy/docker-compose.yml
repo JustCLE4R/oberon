@@ -1,0 +1,81 @@
+name: oberon
+
+services:
+  oberon:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: oberon
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    env_file:
+      - ../.env
+    environment:
+      - DOCKER_PROXY_URL=http://oberon-docker-proxy:2375
+      - APPS_CONFIG_PATH=/app/config/apps.yaml
+      - DATABASE_PATH=/app/data/oberon.db
+    volumes:
+      - /mnt/data/oberon:/app/data
+      - ../config/apps.yaml:/app/config/apps.yaml:ro
+      - /proc:/host/proc:ro
+      - /:/host/root:ro
+      - /mnt/data:/host/mnt/data:ro
+      - /sys/class/thermal:/host/thermal:ro
+    depends_on:
+      oberon-docker-proxy:
+        condition: service_healthy
+    networks:
+      - oberon_internal
+      - atlas_net
+      # Uncomment if Phase 3 Jellyfin / *arr integrations are enabled:
+      # - media-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  oberon-docker-proxy:
+    image: wollomatic/socket-proxy:1
+    container_name: oberon-docker-proxy
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    command:
+      - '-loglevel=info'
+      - '-listenip=0.0.0.0'
+      - '-allowfrom=oberon'
+      - '-allowhealthcheck'
+      - '-allowGET=(/v1\.\d+)?/(_ping|version|containers/json(\?.*)?|containers/[a-zA-Z0-9_.-]+/(json|logs|stats)(\?.*)?|events(\?.*)?|system/df(\?.*)?)'
+      - '-allowPOST=(/v1\.\d+)?/(containers/(atlas|bazarr|charon|flaresolverr|jellyfin|portfolio|prowlarr|radarr|sonarr|tools-backend|tools-gateway)/(restart|start|stop)(\?.*)?|images/prune(\?.*)?|build/prune(\?.*)?)'
+    healthcheck:
+      test: ["CMD", "./healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - oberon_internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  oberon_internal:
+    internal: true
+  atlas_net:
+    external: true
+  # media-net:
+  #   external: true

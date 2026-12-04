@@ -1,0 +1,55 @@
+defaults:
+  restartCooldownSeconds: 120
+  stopTimeoutSeconds: 10
+  healthTimeoutSeconds: 90
+  atlasTimeoutSeconds: 180
+
+apps:
+  - id: rhea
+    name: Rhea
+    containers: [tools-backend, tools-gateway] # tools-redis / tools-worker only if worker profile runs
+    restartOrder: [tools-backend, tools-gateway]
+    defaultLogContainer: tools-backend
+    atlasMonitors: [rhea-api, rhea-web]
+
+  - id: charon
+    name: Charon
+    containers: [charon]
+    atlasMonitors: [charon]
+
+  - id: atlas
+    name: Atlas
+    containers: [atlas]
+    protect: [stop]
+
+  - id: portfolio
+    name: Portfolio
+    containers: [portfolio]
+    atlasMonitors: [portfolio]
+
+  - id: jellyfin
+    name: Jellyfin
+    containers: [jellyfin]
+    atlasMonitors: [jellyfin]
+
+  - id: arr
+    name: Media automation
+    containers: [sonarr, radarr, bazarr, prowlarr, flaresolverr]
+
+  # Add after checking names on the server with: docker ps --format '{{.Names}}'
+  # - id: filebrowser
+  #   name: File Browser
+  #   containers: [filebrowser]
+  #   atlasMonitors: [filebrowser]
+  # - id: telehook
+  #   name: teleHook
+  #   containers: [telehook]
+  #   atlasMonitors: [telehook]
+  # - id: dungeontheory
+  #   name: Dungeon Theory
+  #   containers: [dungeontheory]
+  #   atlasMonitors: [dungeontheory]
+  # - id: minestatus
+  #   name: MineStatus
+  #   containers: [minestatus-web, minestatus-api]
+  #   atlasMonitors: [minestatus-web, minestatus-api]

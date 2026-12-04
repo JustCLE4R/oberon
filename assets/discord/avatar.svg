@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Oberon avatar: the crowned moon Oberon rising over Uranus">
+  <!-- Centred, symmetric composition for Discord's circular crop:
+       crowned Oberon in the middle, Uranus's curved limb along the bottom,
+       Oberon's orbit arcing around Uranus and passing behind the moon. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#15364f" />
+      <stop offset="60%" stop-color="#0b1d2c" />
+      <stop offset="100%" stop-color="#060e16" />
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.28" />
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <!-- Uranus limb: bright cyan at the horizon, deepening below -->
+    <radialGradient id="uranus" gradientUnits="userSpaceOnUse" cx="512" cy="1560" r="760">
+      <stop offset="80%" stop-color="#0b5f78" />
+      <stop offset="94%" stop-color="#4fb8d4" />
+      <stop offset="100%" stop-color="#b9ecf7" />
+    </radialGradient>
+    <radialGradient id="atmo" gradientUnits="userSpaceOnUse" cx="512" cy="1560" r="830">
+      <stop offset="88%" stop-color="#7dd3fc" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="moon" cx="36%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="45%" stop-color="#d9e4eb" />
+      <stop offset="80%" stop-color="#8ea3b1" />
+      <stop offset="100%" stop-color="#465b6a" />
+    </radialGradient>
+    <linearGradient id="crown" x1="0" y1="-30" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <!-- Orbit fades out toward the sides -->
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0" />
+      <stop offset="30%" stop-color="#7dd3fc" stop-opacity="0.45" />
+      <stop offset="70%" stop-color="#7dd3fc" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)" />
+
+  <g fill="#bae6fd">
+    <circle cx="232" cy="300" r="4.5" opacity="0.6" />
+    <circle cx="806" cy="262" r="4" opacity="0.55" />
+    <circle cx="300" cy="600" r="3" opacity="0.4" />
+    <circle cx="744" cy="616" r="3.5" opacity="0.45" />
+    <circle cx="176" cy="470" r="2.5" opacity="0.35" />
+    <circle cx="862" cy="450" r="2.5" opacity="0.35" />
+  </g>
+
+  <!-- Oberon's orbit around Uranus (centred on Uranus, passes through Oberon) -->
+  <ellipse cx="512" cy="1560" rx="1180" ry="1060" fill="none" stroke="url(#orbit)" stroke-width="5" stroke-dasharray="14 16" />
+
+  <!-- Uranus -->
+  <circle cx="512" cy="1560" r="830" fill="url(#atmo)" />
+  <circle cx="512" cy="1560" r="760" fill="url(#uranus)" />
+
+  <!-- Oberon -->
+  <g transform="translate(512 500)">
+    <circle r="300" fill="url(#halo)" />
+    <circle r="210" fill="url(#moon)" />
+    <g fill="#465b6a">
+      <circle cx="-72" cy="40" r="42" opacity="0.26" />
+      <circle cx="78" cy="-40" r="25" opacity="0.24" />
+      <circle cx="40" cy="108" r="18" opacity="0.2" />
+      <circle cx="-116" cy="-56" r="15" opacity="0.2" />
+      <circle cx="124" cy="62" r="30" opacity="0.17" />
+    </g>
+    <!-- Crown, about half the moon's width -->
+    <g transform="translate(0 -200) scale(4.4)" stroke-linejoin="round">
+      <path d="M-20 0 L-23 -22 L-10 -10 L0 -29 L10 -10 L23 -22 L20 0 Z" fill="url(#crown)" stroke="#38bdf8" stroke-width="2.2" />
+      <rect x="-20" y="-5" width="40" height="5" rx="1.5" fill="#7dd3fc" />
+      <g fill="#38bdf8"><circle cx="-23" cy="-22" r="3.2" /><circle cx="0" cy="-29" r="3.4" /><circle cx="23" cy="-22" r="3.2" /></g>
+    </g>
+  </g>
+</svg>
