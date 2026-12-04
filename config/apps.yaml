@@ -37,15 +37,17 @@ apps:
     name: Media automation
     containers: [sonarr, radarr, bazarr, prowlarr, flaresolverr]
 
-  # Atlas monitors are left off the apps below until their monitor IDs are confirmed in Atlas:
-  # a restart waits for every listed monitor to report "up", so a wrong ID makes it wait for the full timeout.
+  # atlasMonitors must match monitor IDs in Atlas exactly: a restart waits for every listed monitor
+  # to report "up", so a wrong ID makes it wait for the full timeout.
   - id: filebrowser
     name: File Browser
     containers: [filebrowser]
+    atlasMonitors: [filebrowser]
 
   - id: telehook
     name: teleHook
     containers: [telehook]
+    atlasMonitors: [telehook]
 
   # Minecraft: longer stop timeout so the world saves, longer health timeout for slow (modded) startup.
   - id: mc-survival
