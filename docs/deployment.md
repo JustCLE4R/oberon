@@ -24,7 +24,8 @@ docker network inspect atlas_net >/dev/null 2>&1 || docker network create atlas_
    - Embed Links
    - Attach Files
    - Use Application Commands
-3. Create `#ops` and `#ops-log` channels and an `Ops` role; populate `ALLOWED_GUILD_IDS`, `ALLOWED_CHANNEL_IDS`, `OPERATOR_ROLE_IDS`, `OWNER_USER_IDS`, and `AUDIT_CHANNEL_ID` in `.env`.
+3. Create `#ops` and `#ops-log` channels; populate `ALLOWED_GUILD_IDS`, `ALLOWED_CHANNEL_IDS`, `OWNER_USER_IDS`, and `AUDIT_CHANNEL_ID` in `.env`.
+4. Optional: create an `Ops` role for trusted operators and put its ID in `OPERATOR_ROLE_IDS`. Leave it empty to keep Operator commands to owners only. Never use the guild ID there: it is the `@everyone` role.
 
 ## 3. Sync Allow-List & Register Slash Commands
 

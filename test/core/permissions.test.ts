@@ -38,6 +38,13 @@ describe('permissions', () => {
     }
   });
 
+  it('with no operator roles, only owners pass operator commands', () => {
+    const ownersOnly: PermissionConfig = { ...config, operatorRoleIds: [] };
+    const where = { guildId: '111', channelId: '222' };
+    expect(checkAccess('app.restart', { ...actors.operator, ...where }, ownersOnly, { locked: false }).allowed).toBe(false);
+    expect(checkAccess('app.restart', { ...actors.owner, ...where }, ownersOnly, { locked: false }).allowed).toBe(true);
+  });
+
   it('refuses DMs, unauthorized guilds, and non-ops channels for non-owners while allowing owners in any channel', () => {
     const dmRes = checkAccess(
       'atlas.status',

@@ -58,7 +58,7 @@ services:
       - '-allowfrom=oberon'
       - '-allowhealthcheck'
       - '-allowGET=(/v1\.\d+)?/(_ping|version|containers/json(\?.*)?|containers/[a-zA-Z0-9_.-]+/(json|logs|stats)(\?.*)?|events(\?.*)?|system/df(\?.*)?)'
-      - '-allowPOST=(/v1\.\d+)?/(containers/(atlas|bazarr|charon|flaresolverr|jellyfin|portfolio|prowlarr|radarr|sonarr|tools-backend|tools-gateway)/(restart|start|stop)(\?.*)?|images/prune(\?.*)?|build/prune(\?.*)?)'
+      - '-allowPOST=(/v1\.\d+)?/(containers/(atlas|bazarr|charon|filebrowser|flaresolverr|jellyfin|mc-survival|portfolio|prowlarr|radarr|rlcraft|sonarr|telehook|tools-backend|tools-gateway|tools-redis|tools-worker)/(restart|start|stop)(\?.*)?|images/prune(\?.*)?|build/prune(\?.*)?)'
     healthcheck:
       test: ["CMD", "./healthcheck"]
       interval: 15s

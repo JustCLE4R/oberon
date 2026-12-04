@@ -47,6 +47,18 @@ describe('parseEnv', () => {
     }
   });
 
+  it('allows empty OPERATOR_ROLE_IDS (owners only)', () => {
+    const { OPERATOR_ROLE_IDS: _omit, ...withoutOperators } = VALID_BASE_ENV;
+    expect(parseEnv(withoutOperators).OPERATOR_ROLE_IDS).toEqual([]);
+    expect(parseEnv({ ...VALID_BASE_ENV, OPERATOR_ROLE_IDS: '' }).OPERATOR_ROLE_IDS).toEqual([]);
+  });
+
+  it('rejects a guild ID (@everyone) in OPERATOR_ROLE_IDS', () => {
+    expect(() =>
+      parseEnv({ ...VALID_BASE_ENV, OPERATOR_ROLE_IDS: VALID_BASE_ENV.ALLOWED_GUILD_IDS }),
+    ).toThrow(/OPERATOR_ROLE_IDS/);
+  });
+
   it('rejects DISK_FAIL_PERCENT <= DISK_WARN_PERCENT', () => {
     expect(() =>
       parseEnv({

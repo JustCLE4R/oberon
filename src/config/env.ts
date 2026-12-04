@@ -43,7 +43,7 @@ const envInputSchema = z.object({
   ALLOWED_GUILD_IDS: z.string().trim().min(1, 'ALLOWED_GUILD_IDS is required'),
   ALLOWED_CHANNEL_IDS: z.string().trim().min(1, 'ALLOWED_CHANNEL_IDS is required'),
   VIEWER_ROLE_IDS: z.string().optional().default(''),
-  OPERATOR_ROLE_IDS: z.string().trim().min(1, 'OPERATOR_ROLE_IDS is required'),
+  OPERATOR_ROLE_IDS: z.string().optional().default(''),
   OWNER_USER_IDS: z.string().trim().min(1, 'OWNER_USER_IDS is required'),
   AUDIT_CHANNEL_ID: z.string().trim().optional().default(''),
   LOG_READS_TO_CHANNEL: z.string().optional(),
@@ -204,7 +204,14 @@ export function parseEnv(raw: Record<string, string | undefined>): EnvConfig {
   const ALLOWED_GUILD_IDS = parseSnowflakeList('ALLOWED_GUILD_IDS', data.ALLOWED_GUILD_IDS, true);
   const ALLOWED_CHANNEL_IDS = parseSnowflakeList('ALLOWED_CHANNEL_IDS', data.ALLOWED_CHANNEL_IDS, true);
   const VIEWER_ROLE_IDS = parseSnowflakeList('VIEWER_ROLE_IDS', data.VIEWER_ROLE_IDS, false);
-  const OPERATOR_ROLE_IDS = parseSnowflakeList('OPERATOR_ROLE_IDS', data.OPERATOR_ROLE_IDS, true);
+  const OPERATOR_ROLE_IDS = parseSnowflakeList('OPERATOR_ROLE_IDS', data.OPERATOR_ROLE_IDS, false);
+  // Empty = owners only. A guild ID here is the @everyone role and would make every member an Operator.
+  if (OPERATOR_ROLE_IDS.some((id) => ALLOWED_GUILD_IDS.includes(id))) {
+    issues.push({
+      field: 'OPERATOR_ROLE_IDS',
+      message: 'OPERATOR_ROLE_IDS must not contain a guild ID (that is the @everyone role)',
+    });
+  }
   const OWNER_USER_IDS = parseSnowflakeList('OWNER_USER_IDS', data.OWNER_USER_IDS, true);
 
   if (data.DISCORD_CLIENT_ID) {

@@ -9,7 +9,7 @@ describe('parseAppsConfig', () => {
     const cfg = parseAppsConfig(raw);
     expect(cfg.apps.length).toBeGreaterThanOrEqual(5);
     const rhea = cfg.apps.find((a) => a.id === 'rhea');
-    expect(rhea?.restartOrder).toEqual(['tools-backend', 'tools-gateway']);
+    expect(rhea?.restartOrder).toEqual(['tools-backend', 'tools-worker', 'tools-gateway']);
     expect(rhea?.defaultLogContainer).toBe('tools-backend');
   });
 

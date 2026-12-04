@@ -164,7 +164,7 @@ async function handlePermissions(ctx: OberonContext, interaction: ChatInputComma
         value: fmtList(env.VIEWER_ROLE_IDS, (id) => `<@&${id}>`, 'Everyone in allowed channels'),
         inline: false,
       },
-      { name: 'Operator Roles', value: fmtList(env.OPERATOR_ROLE_IDS, (id) => `<@&${id}>`, 'none'), inline: false },
+      { name: 'Operator Roles', value: fmtList(env.OPERATOR_ROLE_IDS, (id) => `<@&${id}>`, 'none (owners only)'), inline: false },
       { name: 'Owners (by User ID)', value: fmtList(env.OWNER_USER_IDS, (id) => `<@${id}>`, 'none'), inline: false },
       {
         name: 'Safety State',
