@@ -9,6 +9,14 @@ sudo mkdir -p /mnt/data/oberon
 sudo chown 1000:1000 /mnt/data/oberon
 ```
 
+Check the Docker socket's group ID. `oberon-docker-proxy` runs as `nobody` with this group, and `deploy/docker-compose.yml` defaults to `996`:
+
+```bash
+stat -c '%g' /var/run/docker.sock
+```
+
+If it is not `996`, set it when starting the stack, e.g. `DOCKER_GID=999 docker compose -f deploy/docker-compose.yml up -d`. Otherwise the proxy fails with `connect: permission denied`.
+
 Verify Docker networks exist:
 
 ```bash

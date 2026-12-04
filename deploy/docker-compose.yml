@@ -46,6 +46,9 @@ services:
     image: wollomatic/socket-proxy:1
     container_name: oberon-docker-proxy
     restart: unless-stopped
+    # Runs as nobody (65534) with the host's docker group so it can open the socket.
+    # Find the group ID on the host with: stat -c '%g' /var/run/docker.sock
+    user: "65534:${DOCKER_GID:-996}"
     read_only: true
     security_opt:
       - no-new-privileges:true
